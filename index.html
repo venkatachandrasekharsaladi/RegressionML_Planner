@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Autonomous Regression Experiment Planner — model experiments, agent decisions and explainability.">
+  <title>Regression Control Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Regression Control Room home">
+        <span class="brand-mark">R</span>
+        <span>REGRESSION <b>CONTROL ROOM</b></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span> EXPERIMENT RUN COMPLETE <span class="meta-divider">·</span> CALIFORNIA HOUSING</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">AUTONOMOUS ML SYSTEM / REGRESSION</p>
+          <h1>Experiments, made<br><span>intelligible.</span></h1>
+          <p class="hero-copy">A transparent view of model selection, multi-agent decisions and final regression performance.</p>
+        </div>
+        <div class="hero-stamp"><span>SELECTED MODEL</span><strong>HistGradient<br>Boosting</strong><small>EXP-06 · VALIDATION RMSE LEADER</small></div>
+      </section>
+
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" data-page="overview">Overview</button>
+        <button class="tab" data-page="dataset">Dataset</button>
+        <button class="tab" data-page="experiments">Experiments</button>
+        <button class="tab" data-page="agents">Agent decisions</button>
+        <button class="tab" data-page="explainability">Explainability</button>
+      </nav>
+
+      <section id="overview" class="page active">
+        <div class="section-heading"><div><p class="eyebrow">01 / PERFORMANCE SNAPSHOT</p><h2>Overview</h2></div><span class="subtle-tag">FINAL TEST SET · 3,096 ROWS</span></div>
+        <div class="kpi-grid">
+          <article class="kpi kpi-featured"><span>TEST RMSE</span><strong>0.4344</strong><small>Primary metric · lower is better</small><i>Best model: HistGradientBoosting</i></article>
+          <article class="kpi"><span>TEST MAE</span><strong>0.2938</strong><small>Mean absolute error</small></article>
+          <article class="kpi"><span>TEST R²</span><strong>0.8573</strong><small>Explained variance score</small></article>
+          <article class="kpi"><span>EXPERIMENTS</span><strong>7 <em>/ 8</em></strong><small>Successful runs · budget used</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">MODEL SELECTION</p><h3>Validation RMSE</h3></div><span class="chart-note">Lower is better</span></div><div id="overview-rmse" class="chart"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">FINAL EVALUATION</p><h3>Test-set result</h3></div></div><div class="result-model">HistGradientBoosting</div><div class="result-row"><span>Validation RMSE</span><b>0.4679</b></div><div class="result-row"><span>Test RMSE</span><b>0.4344</b></div><div class="result-row"><span>Training rows</span><b>17,544</b></div><div class="result-row"><span>Test rows</span><b>3,096</b></div><p class="panel-footnote">The model was selected on validation RMSE, then evaluated once on the reserved test set.</p></article>
+        </div>
+        <article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">ALL COMPLETED RUNS</p><h3>Experiment leaderboard</h3></div><span class="subtle-tag">7 EXPERIMENTS</span></div><div id="leaderboard-overview"></div></article>
+      </section>
+
+      <section id="dataset" class="page">
+        <div class="section-heading"><div><p class="eyebrow">02 / DATA UNDERSTANDING</p><h2>Dataset intelligence</h2></div><span class="subtle-tag">SCIKIT-LEARN DATASET</span></div>
+        <div class="kpi-grid">
+          <article class="kpi"><span>OBSERVATIONS</span><strong>20,640</strong><small>California housing records</small></article>
+          <article class="kpi"><span>PREDICTOR FEATURES</span><strong>8</strong><small>All numeric features</small></article>
+          <article class="kpi"><span>MISSING VALUES</span><strong>0</strong><small>Across dataset columns</small></article>
+          <article class="kpi"><span>DUPLICATE ROWS</span><strong>0</strong><small>Exact duplicate records</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">TARGET VARIABLE</p><h3>Median house value</h3></div></div><div id="target-chart" class="chart"></div><p class="panel-footnote">Target: MedHouseVal. Values are expressed in units of $100,000 and have an upper cap near 5.0.</p></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">DATA PROFILE</p><h3>Agent observations</h3></div></div><ul class="insight-list"><li><b>Outliers</b><span>AveBedrms, Population, AveOccup, MedInc and AveRooms require attention.</span></li><li><b>Skewness</b><span>AveRooms, AveBedrms, Population, AveOccup and MedInc show skewed distributions.</span></li><li><b>Correlation</b><span>Latitude and Longitude have a strong negative correlation (approximately −0.923).</span></li><li><b>Target ceiling</b><span>Approximately 4.92% of target observations are at the 5.0 ceiling.</span></li></ul></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">FEATURE RELATIONSHIPS</p><h3>Correlation matrix</h3></div><span class="chart-note">Pearson correlation</span></div><div id="correlation-chart" class="chart chart-tall"></div></article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">AGENT 01</p><h3>Dataset intelligence recommendations</h3></div></div><div class="recommendations"><span>Investigate outliers and skewed feature distributions</span><span>Scale inputs for linear models</span><span>Review multicollinearity</span><span>Keep preprocessing leakage-safe</span><span>Compare linear and tree-based model families</span></div></article>
+      </section>
+
+      <section id="experiments" class="page">
+        <div class="section-heading"><div><p class="eyebrow">03 / SEARCH & COMPARISON</p><h2>Experiment laboratory</h2></div><span class="subtle-tag">VALIDATION METRICS</span></div>
+        <div class="kpi-grid four">
+          <article class="kpi"><span>COMPLETED</span><strong>7</strong><small>Successful experiments</small></article>
+          <article class="kpi"><span>MODEL FAMILIES</span><strong>4</strong><small>Linear, regularised, ensemble, boosting</small></article>
+          <article class="kpi"><span>BEST RMSE</span><strong>0.4679</strong><small>EXP-06 · HistGradientBoosting</small></article>
+          <article class="kpi"><span>MEAN RUNTIME</span><strong>5.91s</strong><small>Across seven completed runs</small></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PRIMARY METRIC</p><h3>Validation RMSE by experiment</h3></div></div><div id="experiment-rmse" class="chart"></div></article>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">SECONDARY METRICS</p><h3>MAE comparison</h3></div></div><div id="experiment-mae" class="chart"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">MODEL FIT</p><h3>R² comparison</h3></div></div><div id="experiment-r2" class="chart"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">EXECUTION</p><h3>Runtime comparison</h3></div></div><div id="experiment-runtime" class="chart"></div></article>
+        <article class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">RANKED RESULTS</p><h3>Experiment register</h3></div><span class="chart-note">Sorted by validation RMSE</span></div><div id="experiment-table"></div></article>
+      </section>
+
+      <section id="agents" class="page">
+        <div class="section-heading"><div><p class="eyebrow">04 / MULTI-AGENT ORCHESTRATION</p><h2>Agent decisions</h2></div><span class="subtle-tag">6 COOPERATING AGENTS</span></div>
+        <p class="lead-copy">A transparent sequence of specialist agents profile the data, plan and execute experiments, evaluate results and decide when to stop.</p>
+        <div class="agent-flow"><span>PROFILE</span><i>→</i><span>PLAN</span><i>→</i><span>SELECT</span><i>→</i><span>EXECUTE</span><i>→</i><span>EVALUATE</span><i>→</i><span>STOP</span></div>
+        <div class="agent-grid">
+          <article class="agent-card"><span class="agent-number">01</span><div><p class="eyebrow">DATA UNDERSTANDING</p><h3>Dataset Intelligence Agent</h3><p>Profiles feature types, data quality, skewness, outliers, correlations and target characteristics.</p><div class="agent-decision"><b>Contribution</b><span>Identified outliers, skewed features, strong geographic correlation and the target ceiling.</span></div></div></article>
+          <article class="agent-card"><span class="agent-number">02</span><div><p class="eyebrow">EXPERIMENT DESIGN</p><h3>Experiment Planning Agent</h3><p>Converts dataset observations into a structured candidate experiment plan.</p><div class="agent-decision"><b>Decision</b><span>Created seven candidates across linear, regularised linear, ensemble and boosting approaches.</span></div></div></article>
+          <article class="agent-card"><span class="agent-number">03</span><div><p class="eyebrow">ADAPTIVE SELECTION</p><h3>Adaptive Decision Agent</h3><p>Chooses the next pending experiment using the implemented exploration and exploitation logic.</p><div class="agent-decision"><b>Decision</b><span>Prioritised unexplored model families, then used current results to guide remaining runs.</span></div></div></article>
+          <article class="agent-card"><span class="agent-number">04</span><div><p class="eyebrow">MODEL EXECUTION</p><h3>Model Execution Agent</h3><p>Builds preprocessing and model pipelines, trains candidates and records validation performance.</p><div class="agent-decision"><b>Outcome</b><span>Executed all seven planned experiments successfully and recorded metrics and runtimes.</span></div></article>
+          <article class="agent-card"><span class="agent-number">05</span><div><p class="eyebrow">EVALUATION & EXPLANATION</p><h3>Evaluation & Explanation Agent</h3><p>Ranks completed candidates, examines residuals and calculates permutation feature importance.</p><div class="agent-decision"><b>Decision</b><span>Ranked EXP-06 first with validation RMSE 0.4679; identified Latitude, Longitude and MedInc as leading features.</span></div></article>
+          <article class="agent-card"><span class="agent-number">06</span><div><p class="eyebrow">FEEDBACK & STOPPING</p><h3>Feedback & Stopping Agent</h3><p>Checks pending work, experiment budget and stopping conditions after evaluation.</p><div class="agent-decision"><b>Decision</b><span>Stopped when no pending experiments remained. Seven of eight budget slots were used.</span></div></article>
+        </div>
+        <article class="panel stopping-panel"><p class="eyebrow">FINAL ORCHESTRATION OUTCOME</p><h3>Search completed — no pending experiments</h3><div class="stop-stats"><div><b>7 / 8</b><span>Budget slots used</span></div><div><b>7</b><span>Successful experiments</span></div><div><b>EXP-06</b><span>Selected experiment</span></div></div><p class="panel-footnote">The stopping agent ended the workflow because all planned experiments had been completed; one budget slot remained unused.</p></article>
+      </section>
+
+      <section id="explainability" class="page">
+        <div class="section-heading"><div><p class="eyebrow">05 / MODEL INTERPRETATION</p><h2>Explainability</h2></div><span class="subtle-tag">AGENT 05 · FINAL MODEL</span></div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PERMUTATION IMPORTANCE</p><h3>What mattered to the model?</h3></div></div><div id="importance-chart" class="chart"></div><p class="panel-footnote">Calculated on the validation set. Larger values indicate a greater increase in prediction error when a feature is shuffled.</p></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">FINAL MODEL</p><h3>Held-out test performance</h3></div></div><div class="result-model">HistGradientBoosting</div><div class="result-row"><span>MAE</span><b>0.2938</b></div><div class="result-row"><span>RMSE</span><b>0.4344</b></div><div class="result-row"><span>R²</span><b>0.8573</b></div><div class="result-row"><span>Mean residual</span><b>−0.0140</b></div><p class="panel-footnote">Residual = actual − predicted. The negative mean indicates slight overprediction on average.</p></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PREDICTION DIAGNOSTIC</p><h3>Actual vs predicted · Test set</h3></div><span class="chart-note">3,096 observations</span></div><div id="actual-predicted" class="chart chart-tall"></div></article>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ERROR DISTRIBUTION</p><h3>Residual histogram</h3></div></div><div id="residual-chart" class="chart"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ERROR PATTERN</p><h3>Residuals vs predicted</h3></div></div><div id="residual-scatter" class="chart"></div></article>
+        </div>
+        <p class="disclaimer">The dashboard presents recorded experiment results and diagnostics. It does not run new model inference in the browser.</p>
+      </section>
+    </main>
+    <footer><span>REGRESSION CONTROL ROOM</span><span>Autonomous Regression Experiment Planner · California Housing</span></footer>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
