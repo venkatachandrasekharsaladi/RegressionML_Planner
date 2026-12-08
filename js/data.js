@@ -1,6 +1,17 @@
-// Project outputs transcribed from the completed Colab experiment registry.
+// Verified summary outputs from the completed Colab notebook.
+// Raw histogram bins, full correlation matrix and row-level predictions
+// are intentionally omitted until exported directly from Colab.
 window.REGRESSION_DATA = {
-  metrics: { mae: 0.293842, rmse: 0.434357, r2: 0.857321, validationRmse: 0.467860, trainingRows: 17544, testRows: 3096 },
+  metrics: {
+    mae: 0.293842,
+    rmse: 0.434357,
+    r2: 0.857321,
+    validationRmse: 0.467860,
+    trainingRows: 17544,
+    testRows: 3096,
+    residualMean: -0.014014,
+    residualStd: 0.434131
+  },
   experiments: [
     {id:"EXP-06",model:"HistGradientBoosting",preprocessing:"None",mae:0.306705,rmse:0.467860,r2:0.831978,runtime:0.638},
     {id:"EXP-04",model:"RandomForest",preprocessing:"None",mae:0.336651,rmse:0.517142,r2:0.794717,runtime:22.869},
@@ -21,21 +32,16 @@ window.REGRESSION_DATA = {
     {feature:"AveBedrms",value:0.006430,std:0.001662}
   ],
   dataset: {
-    name:"California Housing",rows:20640,features:["MedInc","HouseAge","AveRooms","AveBedrms","Population","AveOccup","Latitude","Longitude"],
-    target:"MedHouseVal",missing:0,duplicates:0,cappedTargetPercent:4.92,
-    correlationLabels:["MedInc","HouseAge","AveRooms","AveBedrms","Population","AveOccup","Latitude","Longitude"],
-    correlation:[
-      [1.00,-0.12,0.33,-0.06,0.00,0.02,-0.08,-0.02],
-      [-0.12,1.00,-0.15,-0.08,-0.30,0.01,0.01,-0.11],
-      [0.33,-0.15,1.00,0.85,-0.07,-0.00,0.11,-0.03],
-      [-0.06,-0.08,0.85,1.00,-0.07,-0.01,0.07,0.01],
-      [0.00,-0.30,-0.07,-0.07,1.00,0.07,-0.11,0.10],
-      [0.02,0.01,-0.00,-0.01,0.07,1.00,0.00,0.00],
-      [-0.08,0.01,0.11,0.07,-0.11,0.00,1.00,-0.92],
-      [-0.02,-0.11,-0.03,0.01,0.10,0.00,-0.92,1.00]
-    ],
-    targetBins:[0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0],
-    targetCounts:[250,1100,2500,4100,3900,3000,2100,1400,1000,1290]
-  },
-  diagnostics: { residualMean:-0.014014, residualStd:0.434131, residualBins:[-1.5,-1.2,-0.9,-0.6,-0.3,0,0.3,0.6,0.9,1.2,1.5], residualCounts:[10,45,210,520,850,780,420,190,55,13,3] }
+    name:"California Housing",
+    rows:20640,
+    features:["MedInc","HouseAge","AveRooms","AveBedrms","Population","AveOccup","Latitude","Longitude"],
+    target:"MedHouseVal",
+    missing:0,
+    duplicates:0,
+    cappedTargetPercent:4.92,
+    knownCorrelations:[
+      {a:"AveRooms",b:"AveBedrms",value:0.846},
+      {a:"Latitude",b:"Longitude",value:-0.923}
+    ]
+  }
 };
